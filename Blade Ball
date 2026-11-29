@@ -1,0 +1,1761 @@
+local gmatch = string.gmatch
+local random = math.random
+local v1 = table and table.unpack or unpack
+local v2 = random(3, 65)
+local v3 = ({ pcall(function() return "4Q" / (6353708 - "ux2SuBXnvnj" ^ 10060365) end) })[2]
+local v4 = tonumber(gmatch(tostring(v3), ":(%d*):")())
+local count = 0
+
+while true do
+  count = 1 + count
+
+  if not (count <= v2) then
+    break
+  end
+
+  local v5 = count
+  local v6 = math.random(1, 100)
+  local v7 = random(0, 255)
+  local v8 = random(1, v6)
+  local v9 = random(1, 2) == 1
+  local gsub = v3:gsub(":(%d*):", ":" .. tostring(random(0, 10000)) .. ":")
+
+  local v10 = {
+    pcall(function()
+      if random(1, 2) == 1 or v5 == v2 then
+        tonumber(gmatch(tostring(({
+          pcall(function() return "olsq4kNGJae8Vi" / (14784615 - "ERlfhPliXRT" ^ 3229376) end),
+        })[2]), ":(%d*):")())
+      end
+
+      if v9 then
+        error(gsub, 0)
+      end
+
+      local v11 = {}
+
+      for i = 1, v6 do
+        v11[i] = random(0, 255)
+      end
+
+      v11[v8] = v7
+      return v1(v11)
+    end),
+  }
+end
+
+local players = game:GetService("Players")
+local runService = game:GetService("RunService")
+local tweenService = game:GetService("TweenService")
+local userInputService = game:GetService("UserInputService")
+local coreGui = game:GetService("CoreGui")
+local stats = game:GetService("Stats")
+local localPlayer = players.LocalPlayer
+local v12 = workspace
+local v13 = getgenv and getgenv() or _G
+
+if v13.MiniAutoParryCleanup then
+  pcall(v13.MiniAutoParryCleanup)
+end
+
+local v14 = {}
+
+local function f1(p1, p2)
+  local connect = p1:Connect(p2)
+  table.insert(v14, connect)
+  return connect
+end
+
+local v15 = {
+  AutoParry = false,
+  Spamming = false,
+  Curve = "Camera",
+  Lead = 0,
+  Trim = 15,
+  CurveThreshold = 10,
+  Range = 32,
+  SpamKey = Enum.KeyCode.E,
+  HideKey = Enum.KeyCode.X,
+  HookFound = false,
+}
+
+local v16 = {
+  { cps = 50, speed = 0 }, { cps = 50, speed = 1000 }, { cps = 50, speed = 1500 },
+  { cps = 50, speed = 2000 }, { cps = 50, speed = 2500 },
+}
+
+local color = Color3.new(1, 1, 1)
+local color2 = Color3.fromRGB(240, 240, 245)
+local color3 = Color3.fromRGB(165, 165, 172)
+local color4 = Color3.fromRGB(70, 220, 110)
+local color5 = Color3.fromRGB(235, 50, 55)
+local color6 = Color3.fromRGB(90, 90, 100)
+local color7 = Color3.fromRGB(32, 32, 37)
+
+local function f2(p3, p4, p5, p6)
+  tweenService:Create(
+    p3, TweenInfo.new(p4, p6 or Enum.EasingStyle.Quint, Enum.EasingDirection.Out), p5
+  ):Play()
+end
+
+local function f3(p7, p8, parent)
+  local instance = Instance.new(p7)
+
+  for key, value in pairs(p8) do
+    instance[key] = value
+  end
+
+  instance.Parent = parent
+  return instance
+end
+
+local function f4(p9, p10)
+  return f3("UICorner", { CornerRadius = UDim.new(0, p10) }, p9)
+end
+
+local function f5(p11, text, p12, p13, p14, p15, p16, p17, p18)
+  return f3("TextLabel", {
+    BackgroundTransparency = 1,
+    Position = UDim2.fromOffset(p12, p13),
+    Size = UDim2.fromOffset(p14, p15),
+    Text = text,
+    TextColor3 = p17 or color2,
+    Font = Enum.Font.GothamMedium,
+    TextSize = p16 or 14,
+    TextXAlignment = p18 or Enum.TextXAlignment.Left,
+    TextYAlignment = Enum.TextYAlignment.Center,
+    ZIndex = 2,
+  }, p11)
+end
+
+local function f6(p19, transparency, p20)
+  return f3("UIStroke", {
+    Color = color,
+    Transparency = transparency,
+    Thickness = p20 or 1,
+    ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
+  }, p19)
+end
+
+local function f7(p21, p22)
+  local inputBegan = p21.InputBegan
+  local v17, v18, v19
+
+  inputBegan:Connect(function(p23)
+    if p23.UserInputType == Enum.UserInputType.MouseButton1
+      or p23.UserInputType == Enum.UserInputType.Touch then
+      local position = p23.Position
+      local position2 = p22.Position
+      v17 = true
+      v18 = position
+      v19 = position2
+    end
+  end)
+
+  f1(userInputService.InputChanged, function(p24)
+    if v17
+      and (p24.UserInputType == Enum.UserInputType.MouseMovement
+        or p24.UserInputType == Enum.UserInputType.Touch) then
+      local v20 = p24.Position - v18
+
+      p22.Position = UDim2.new(
+        v19.X.Scale, v19.X.Offset + v20.X, v19.Y.Scale, v19.Y.Offset + v20.Y
+      )
+    end
+  end)
+
+  f1(userInputService.InputEnded, function(p25)
+    if p25.UserInputType == Enum.UserInputType.MouseButton1
+      or p25.UserInputType == Enum.UserInputType.Touch then
+      v17 = false
+    end
+  end)
+end
+
+local function f8(p26, p27, p28, p29)
+  local v21 = f3("Frame", {
+    Position = UDim2.fromOffset(p27, p29),
+    Size = UDim2.fromOffset(p28 - p27, 1),
+    BackgroundColor3 = color,
+    BackgroundTransparency = 0.65,
+    BorderSizePixel = 0,
+    ZIndex = 2,
+  }, p26)
+
+  f3("UIGradient", {
+    Transparency = NumberSequence.new({
+      NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.12, 0),
+      NumberSequenceKeypoint.new(0.88, 0), NumberSequenceKeypoint.new(1, 1),
+    }),
+  }, v21)
+
+  return v21
+end
+
+local v22 = f3("ScreenGui", {
+  Name = "MiniAutoParry",
+  ResetOnSpawn = false,
+  IgnoreGuiInset = true,
+  ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
+  DisplayOrder = 999,
+})
+
+local v23 = false
+
+for index, value2 in ipairs({ function() return gethui() end, function() return coreGui end }) do
+  local v24, v25 = pcall(value2)
+
+  if v24 and v25 then
+    if pcall(function() v22.Parent = v25 end) and v22.Parent then
+      v23 = true
+      break
+    end
+  end
+end
+
+if not v23 then
+  v22.Parent = localPlayer:WaitForChild("PlayerGui")
+end
+
+function v13.MiniAutoParryCleanup()
+  for index2, value3 in ipairs(v14) do
+    pcall(function() end)
+  end
+
+  pcall(function() v22:Destroy() end)
+end
+
+local v26 = false
+
+local function f9(fn)
+  if v26 then
+    return
+  end
+
+  v26 = true
+
+  local connect2 = nil
+
+  connect2 = userInputService.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.Keyboard then
+      connect2:Disconnect()
+      task.defer(function() v26 = false end)
+      fn(input.KeyCode ~= Enum.KeyCode.Escape and input.KeyCode or nil)
+    end
+  end)
+end
+
+local function f10(p30, p31, p32, p33, p34, fn2, fn3)
+  local v27 = f3("TextButton", {
+    Position = UDim2.fromOffset(p31, p32),
+    Size = UDim2.fromOffset(p33, p34),
+    BackgroundColor3 = color7,
+    BackgroundTransparency = 0.15,
+    Text = fn2().Name,
+    TextColor3 = color2,
+    Font = Enum.Font.GothamMedium,
+    TextSize = 13,
+    AutoButtonColor = false,
+    ZIndex = 3,
+  }, p30)
+
+  f4(v27, 10)
+  local v28 = f6(v27, 0.65)
+
+  v27.Activated:Connect(function()
+    if v26 then
+      return
+    end
+
+    v27.Text = "..."
+    f2(v28, 0.3, { Transparency = 0.05 })
+
+    f9(function(p35)
+      if p35 then
+        fn3(p35)
+      end
+
+      v27.Text = fn2().Name
+      f2(v28, 0.4, { Transparency = 0.65 })
+    end)
+  end)
+
+  return v27
+end
+
+local v29
+
+local function f11(p36)
+  v15.HookFound = p36
+
+  if v29 then
+    f2(v29, 0.3, { BackgroundColor3 = p36 and color4 or color5 })
+  end
+end
+
+local v30 = f3("Frame", {
+  Position = UDim2.fromOffset(60, 140),
+  Size = UDim2.fromOffset(280, 428),
+  BackgroundColor3 = Color3.fromRGB(14, 14, 18),
+  BackgroundTransparency = 0.12,
+  BorderSizePixel = 0,
+  Active = true,
+  ZIndex = 1,
+}, v22)
+
+f4(v30, 18)
+f6(v30, 0.75, 1)
+
+f7(f3("Frame", {
+  BackgroundTransparency = 1,
+  Size = UDim2.fromOffset(280, 34),
+  Active = true,
+  ZIndex = 1,
+}, v30), v30)
+
+f5(v30, "Mini Auto Parry", 16, 0, 200, 34, 15, color).Font = Enum.Font.GothamBold
+f8(v30, 14, 266, 34)
+
+v29 = f3("Frame", {
+  BackgroundColor3 = color5,
+  Position = UDim2.fromOffset(248, 10),
+  Size = UDim2.fromOffset(14, 14),
+  BorderSizePixel = 0,
+  Active = true,
+  ZIndex = 20,
+}, v30)
+
+f4(v29, 7)
+f6(v29, 0.45, 1)
+f5(v30, "Auto Parry", 16, 40, 150, 28, 14, color2)
+
+local v31 = f3("Frame", {
+  Position = UDim2.fromOffset(222, 42),
+  Size = UDim2.fromOffset(42, 24),
+  BackgroundColor3 = Color3.fromRGB(50, 50, 56),
+  BorderSizePixel = 0,
+  ZIndex = 2,
+}, v30)
+
+f4(v31, 12)
+f6(v31, 0.8)
+
+local v32 = f3("Frame", {
+  Size = UDim2.fromOffset(18, 18),
+  Position = UDim2.fromOffset(3, 3),
+  BackgroundColor3 = Color3.fromRGB(220, 220, 225),
+  BorderSizePixel = 0,
+  ZIndex = 3,
+}, v31)
+
+f4(v32, 9)
+
+local function f12()
+  local autoParry = v15.AutoParry
+
+  f2(v32, 0.3, {
+    Position = UDim2.fromOffset(autoParry and 21 or 3, 3),
+    BackgroundColor3 = autoParry and color or Color3.fromRGB(220, 220, 225),
+  }, Enum.EasingStyle.Back)
+
+  f2(v31, 0.3, { BackgroundColor3 = autoParry and color4 or Color3.fromRGB(50, 50, 56) })
+end
+
+f3("TextButton", {
+  BackgroundTransparency = 1,
+  Position = UDim2.fromOffset(10, 38),
+  Size = UDim2.fromOffset(260, 32),
+  Text = "",
+  ZIndex = 5,
+}, v30).Activated:Connect(function()
+  v15.AutoParry = not v15.AutoParry
+  f12()
+end)
+
+f12()
+local v33 = false
+f5(v30, "Spam 50 CPS", 16, 76, 110, 28, 14, color2)
+local v34 = f5(v30, "OFF", 128, 76, 50, 28, 13, color3)
+
+local function f13(p37)
+  v15.Spamming = p37
+
+  v34.Text = p37 and "ON" or "OFF"
+  v34.TextColor3 = p37 and color4 or color3
+
+  if not p37 then
+    for j = 1, 5 do
+      backgroundSpamActive[j] = false
+    end
+  end
+end
+
+f10(v30, 196, 76, 68, 28, function() return v15.SpamKey end, function(spamKey)
+  v15.SpamKey = spamKey
+end)
+
+local v35
+
+f3("TextButton", {
+  BackgroundTransparency = 1,
+  Position = UDim2.fromOffset(10, 74),
+  Size = UDim2.fromOffset(260, 32),
+  Text = "",
+  ZIndex = 5,
+}, v30).Activated:Connect(function()
+  v33 = not v33
+
+  if v35 then
+    v35.Visible = v33
+
+    if v33 then
+      f2(v35, 0.25, { Position = UDim2.fromOffset(350, 140), BackgroundTransparency = 0.12 })
+    else
+      f2(v35, 0.25, { Position = UDim2.fromOffset(380, 140), BackgroundTransparency = 1 })
+    end
+  end
+end)
+
+v35 = f3("Frame", {
+  Position = UDim2.fromOffset(380, 140),
+  Size = UDim2.fromOffset(220, 232),
+  BackgroundColor3 = Color3.fromRGB(14, 14, 18),
+  BackgroundTransparency = 1,
+  BorderSizePixel = 0,
+  Active = true,
+  Visible = false,
+  ZIndex = 10,
+}, v22)
+
+f4(v35, 18)
+f6(v35, 0.75, 1)
+
+f7(f3("Frame", {
+  BackgroundTransparency = 1,
+  Size = UDim2.fromOffset(220, 30),
+  Active = true,
+  ZIndex = 11,
+}, v35), v35)
+
+local v36 = f5(v35, "â Spammers | Speed: 0", 12, 0, 200, 30, 13, color)
+v36.Font = Enum.Font.GothamBold
+
+local v37 = f3("TextButton", {
+  Position = UDim2.fromOffset(188, 4),
+  Size = UDim2.fromOffset(26, 22),
+  BackgroundColor3 = Color3.fromRGB(50, 50, 56),
+  BackgroundTransparency = 0.2,
+  Text = "â",
+  TextColor3 = color2,
+  Font = Enum.Font.GothamBold,
+  TextSize = 12,
+  AutoButtonColor = false,
+  ZIndex = 11,
+}, v35)
+
+f4(v37, 8)
+
+v37.Activated:Connect(function()
+  v33 = false
+  v35.Visible = false
+end)
+
+f8(v35, 10, 210, 30)
+
+f5(v35, "#", 12, 36, 16, 16, 10, color3)
+f5(v35, "CPS", 34, 36, 60, 16, 10, color3)
+f5(v35, "Speed", 100, 36, 60, 16, 10, color3)
+
+local v38 = {}
+
+for k = 1, 5 do
+  local v39 = k
+  local v40 = 56 + (v39 - 1) * 34
+  local v41 = v16[v39]
+
+  local v42 = f3("Frame", {
+    Position = UDim2.fromOffset(14, v40 + 6),
+    Size = UDim2.fromOffset(8, 8),
+    BackgroundColor3 = color6,
+    BorderSizePixel = 0,
+    ZIndex = 11,
+  }, v35)
+
+  f4(v42, 4)
+  f5(v35, tostring(v39), 28, v40, 16, 22, 12, color2)
+
+  local v43 = f3("TextBox", {
+    Position = UDim2.fromOffset(48, v40 + 1),
+    Size = UDim2.fromOffset(50, 20),
+    BackgroundColor3 = color7,
+    BackgroundTransparency = 0.15,
+    Text = tostring(v41.cps),
+    TextColor3 = color2,
+    Font = Enum.Font.GothamMedium,
+    TextSize = 11,
+    ClearTextOnFocus = false,
+    ZIndex = 11,
+  }, v35)
+
+  f4(v43, 6)
+  f6(v43, 0.6, 1)
+
+  v43.FocusLost:Connect(function(p38)
+    if p38 then
+      local v44 = tonumber(v43.Text)
+
+      if v44 and v44 >= 1 and v44 <= 300 then
+        v16[v39].cps = v44
+      else
+        v43.Text = tostring(v16[v39].cps)
+      end
+    end
+  end)
+
+  local v45 = f3("TextBox", {
+    Position = UDim2.fromOffset(104, v40 + 1),
+    Size = UDim2.fromOffset(60, 20),
+    BackgroundColor3 = color7,
+    BackgroundTransparency = 0.15,
+    Text = tostring(v41.speed),
+    TextColor3 = color2,
+    Font = Enum.Font.GothamMedium,
+    TextSize = 11,
+    ClearTextOnFocus = false,
+    ZIndex = 11,
+  }, v35)
+
+  f4(v45, 6)
+  f6(v45, 0.6, 1)
+
+  v45.FocusLost:Connect(function(p39)
+    if p39 then
+      local v46 = tonumber(v45.Text)
+
+      if v46 and v46 >= 0 and v46 <= 10000 then
+        v16[v39].speed = v46
+      else
+        v45.Text = tostring(v16[v39].speed)
+      end
+    end
+  end)
+
+  v38[v39] = { cpsBox = v43, speedBox = v45, indicator = v42 }
+end
+
+f5(v30, "Curve", 16, 118, 150, 24, 14, color2)
+local v47 = {}
+
+local function f14(p40)
+  v15.Curve = p40
+
+  for key2, value4 in pairs(v47) do
+    local v48 = key2 == p40
+    f2(value4.stroke, 0.3, { Transparency = v48 and 0.02 or 0.8 })
+
+    f2(value4.btn, 0.3, {
+      BackgroundTransparency = v48 and 0.05 or 0.35,
+      TextColor3 = v48 and color or color3,
+    })
+  end
+end
+
+for index3, value5 in ipairs({ "Random", "Back", "High", "Left", "Right", "Camera" }) do
+  local v49 = value5
+  local v50 = math.floor((index3 - 1) / 3)
+
+  local v51 = f3("TextButton", {
+    Position = UDim2.fromOffset(16 + (index3 - 1) % 3 * 86, 146 + v50 * 30),
+    Size = UDim2.fromOffset(78, 24),
+    BackgroundColor3 = Color3.fromRGB(34, 34, 39),
+    BackgroundTransparency = 0.35,
+    Text = v49,
+    TextColor3 = color3,
+    Font = Enum.Font.GothamMedium,
+    TextSize = 12,
+    AutoButtonColor = false,
+    ZIndex = 3,
+  }, v30)
+
+  f4(v51, 9)
+  v47[v49] = { btn = v51, stroke = f6(v51, 0.8) }
+  v51.Activated:Connect(function() f14(v49) end)
+end
+
+f14(v15.Curve)
+f8(v30, 14, 266, 210)
+
+local function f15(p41, p42, p43, p44, p45, p46, p47, fn4, fn5)
+  local v52 = f5(p41, "", p42, p43, p44, 24, 14, color2)
+
+  local v53 = f3("Frame", {
+    Position = UDim2.fromOffset(p42, p43 + 34),
+    Size = UDim2.fromOffset(p44, 5),
+    BackgroundColor3 = Color3.fromRGB(75, 75, 82),
+    BorderSizePixel = 0,
+    ZIndex = 2,
+  }, p41)
+
+  f4(v53, 3)
+
+  local v54 = f3("Frame", {
+    Size = UDim2.fromScale(0, 1),
+    BackgroundColor3 = color,
+    BorderSizePixel = 0,
+    ZIndex = 3,
+  }, v53)
+
+  f4(v54, 3)
+
+  local v55 = f3("Frame", {
+    AnchorPoint = Vector2.new(0.5, 0.5),
+    Position = UDim2.fromScale(0, 0.5),
+    Size = UDim2.fromOffset(16, 16),
+    BackgroundColor3 = color,
+    BorderSizePixel = 0,
+    ZIndex = 4,
+  }, v53)
+
+  f4(v55, 8)
+
+  local v56 = f3("TextButton", {
+    Position = UDim2.fromOffset(p42 - 8, p43 + 20),
+    Size = UDim2.fromOffset(p44 + 16, 34),
+    BackgroundTransparency = 1,
+    Text = "",
+    ZIndex = 5,
+  }, p41)
+
+  local v57 = p47
+
+  local function f16(p48)
+    local v58 = (v57 - p45) / (p46 - p45)
+    v52.Text = fn5(v57)
+
+    if p48 then
+      f2(v54, 0.12, { Size = UDim2.fromScale(v58, 1) })
+      f2(v55, 0.12, { Position = UDim2.fromScale(v58, 0.5) })
+    else
+      v54.Size = UDim2.fromScale(v58, 1)
+      v55.Position = UDim2.fromScale(v58, 0.5)
+    end
+  end
+
+  f16(false)
+
+  local v59 = false
+
+  local function f17(p49)
+    local v60 = math.clamp((p49 - v53.AbsolutePosition.X) / v53.AbsoluteSize.X, 0, 1)
+    local v61 = math.floor(p45 + (p46 - p45) * v60 + 0.5)
+
+    if v61 ~= v57 then
+      v57 = v61
+      f16(true)
+      fn4(v61)
+    end
+  end
+
+  v56.InputBegan:Connect(function(input2)
+    if input2.UserInputType == Enum.UserInputType.MouseButton1
+      or input2.UserInputType == Enum.UserInputType.Touch then
+      v59 = true
+      f2(v55, 0.2, { Size = UDim2.fromOffset(20, 20) }, Enum.EasingStyle.Back)
+      f17(input2.Position.X)
+    end
+  end)
+
+  f1(userInputService.InputChanged, function(p50)
+    if v59
+      and (p50.UserInputType == Enum.UserInputType.MouseMovement
+        or p50.UserInputType == Enum.UserInputType.Touch) then
+      f17(p50.Position.X)
+    end
+  end)
+
+  f1(userInputService.InputEnded, function(p51)
+    if v59
+      and (p51.UserInputType == Enum.UserInputType.MouseButton1
+        or p51.UserInputType == Enum.UserInputType.Touch) then
+      v59 = false
+      f2(v55, 0.25, { Size = UDim2.fromOffset(16, 16) })
+    end
+  end)
+end
+
+f15(v30, 16, 216, 248, 0, 50, v15.Lead, function(lead) v15.Lead = lead end, function(p52)
+  return "Early parry (studs): " .. p52
+end)
+
+f15(
+  v30, 16, 270, 248, 0, 100, v15.CurveThreshold,
+  function(curveThreshold) v15.CurveThreshold = curveThreshold end,
+  function(p53) return "Curve threshold (studs): " .. p53 end
+)
+
+local v62
+
+f15(v30, 16, 324, 248, 0, 100, v15.Trim, function(p54)
+  v15.Trim = p54
+  v62.baseCut = p54
+
+  if not v62.lastThreshold then
+    v62.currentCut = p54
+  end
+end, function(p55) return "Trim %: " .. p55 end)
+
+f8(v30, 14, 266, 380)
+f5(v30, "Hide menu:", 16, 388, 150, 28, 14, color2)
+
+f10(v30, 196, 388, 68, 28, function() return v15.HideKey end, function(hideKey)
+  v15.HideKey = hideKey
+end)
+
+f1(userInputService.InputBegan, function(p56, p57)
+  if p57 or v26 then
+    return
+  end
+
+  if p56.KeyCode == v15.SpamKey then
+    f13(not v15.Spamming)
+  elseif p56.KeyCode == v15.HideKey then
+    v30.Visible = not v30.Visible
+  end
+end)
+
+local v63 = {
+  keyTable = nil,
+  transformFn = nil,
+  parryHash = nil,
+  parryRemote = nil,
+  ready = false,
+  prFunction = nil,
+}
+
+task.spawn(function()
+  pcall(function()
+    local replicatedStorage = game:GetService("ReplicatedStorage")
+    local waitForChild = replicatedStorage:WaitForChild("Controllers", 15)
+
+    if not waitForChild then
+      return
+    else
+      local v64 = nil
+
+      for index4, value6 in ipairs(waitForChild:GetChildren()) do
+        if value6.Name:sub(1, 16) == "SwordsController" then
+          v64 = value6
+          break
+        end
+      end
+
+      if not v64 then
+        return
+      else
+        local waitForChild2 = v64:WaitForChild("PRY", 15)
+
+        if not waitForChild2 then
+          return
+        else
+          local v65 = require(waitForChild2)
+          v63.prFunction = v65
+          local v66 = debug.getupvalues or getupvalues
+
+          if not v66 then
+            return
+          else
+            local v67 = v66(v65)
+
+            if not v67 or #v67 < 8 then
+              return
+            end
+
+            v63.keyTable = v67[3]
+            v63.transformFn = v67[4]
+            v63.parryHash = v67[8]
+
+            return
+          end
+        end
+      end
+    end
+  end)
+end)
+
+local function f18()
+  if not v63.prFunction then
+    return
+  else
+    local v68 = debug.getupvalues or getupvalues
+
+    if not v68 then
+      return
+    else
+      local v69 = v68(v63.prFunction)
+
+      if not v69 or #v69 < 8 then
+        return
+      end
+
+      v63.keyTable = v69[3]
+      v63.transformFn = v69[4]
+      v63.parryHash = v69[8]
+
+      return
+    end
+  end
+end
+
+local replicatedStorage2 = v12:FindFirstChild("ReplicatedStorage")
+  or game:GetService("ReplicatedStorage")
+
+local v70 = {}
+
+local function f19(p58)
+  return #p58 == 8 and type(p58[2]) == "string" and type(p58[3]) == "string"
+    and type(p58[4]) == "number" and typeof(p58[5]) == "CFrame" and type(p58[6]) == "table"
+    and type(p58[7]) == "table" and type(p58[8]) == "boolean"
+end
+
+local v71 = {}
+
+local function f20(p59)
+  local v72, index5
+
+  if v70[p59] then
+    return
+  else
+    local v73 = getrawmetatable or debug.getmetatable
+
+    if not v73 then
+      return
+    end
+
+    v72 = v73(p59)
+
+    if not v72 or v71[v72] then
+      return
+    end
+
+    v71[v72] = true
+
+    if setreadonly then
+      setreadonly(v72, false)
+    end
+
+    index5 = v72.__index
+
+    function v72.__index(object, key3)
+      if key3 == "FireServer" and object:IsA("RemoteEvent")
+        or key3 == "InvokeServer" and object:IsA("RemoteFunction") then
+        return function(p60, ...)
+          local v74 = { ... }
+
+          if f19(v74) and not v63.ready then
+            v70[object] = true
+
+            v63.ready = true
+            v63.parryRemote = object
+
+            if setreadonly then
+              setreadonly(v72, false)
+            end
+
+            v72.__index = index5
+
+            if setreadonly then
+              setreadonly(v72, true)
+            end
+
+            f11(true)
+          end
+
+          return index5(object, key3)(object, unpack(v74))
+        end
+      end
+
+      return index5(object, key3)
+    end
+
+    if setreadonly then
+      setreadonly(v72, true)
+    end
+
+    return
+  end
+end
+
+for key4, value7 in pairs(replicatedStorage2:GetDescendants()) do
+  if value7:IsA("RemoteEvent") or value7:IsA("RemoteFunction") then
+    f20(value7)
+  end
+end
+
+function v63.fire(p61, p62, p63)
+  local v75, v76
+
+  if not v63.ready then
+    return false
+  else
+    f18()
+    local keyTable = v63.keyTable
+
+    if not keyTable then
+      return false
+    end
+
+    v75 = keyTable[2] and keyTable[2][keyTable[1]]
+
+    if not v75 then
+      return false
+    else
+      local v77, v78 = pcall(v63.transformFn, v75, "TIME")
+      local v79 = v78
+
+      if not v77 or not v79 then
+        local v80, v81 = pcall(v63.transformFn, v75)
+        local v82 = not v80
+        v79 = v81
+
+        if v82 or not v79 then
+          return false
+        end
+      end
+
+      local v83 = tostring(math.floor(v12:GetServerTimeNow() * 100))
+      v76 = {}
+      local v84 = #v83
+      local count2 = 0
+
+      while true do
+        count2 = 1 + count2
+
+        if not (v84 >= count2) then
+          break
+        end
+
+        local v85 = count2
+
+        v76[v85] = string.char(bit32.bxor(
+          (string.byte(v83, v85) + v85) % 256, string.byte(v79, (v85 - 1) % #v79 + 1)
+        ))
+      end
+
+      return pcall(function()
+        v63.parryRemote:FireServer(
+          v63.parryHash, v75, table.concat(v76), 0.5, p61, p62, p63, false
+        )
+      end)
+    end
+  end
+end
+
+local v86 = { hash = nil, key = nil, transformed = nil }
+
+local function f21()
+  if not v63.prFunction then
+    return
+  else
+    local v87 = debug.getupvalues or getupvalues
+
+    if not v87 then
+      return
+    else
+      local v88 = v87(v63.prFunction)
+
+      if not v88 or #v88 < 8 then
+        return
+      else
+        local v89 = v88[3]
+
+        if not v89 then
+          return
+        else
+          local v90 = v89[2] and v89[2][v89[1]]
+
+          if not v90 then
+            return
+          else
+            local v91, v92 = pcall(v88[4], v90, "TIME")
+            local v93 = v92
+
+            if not v91 or not v93 then
+              local v94, v95 = pcall(v88[4], v90)
+              v93 = v95
+
+              if not v94 or not v93 then
+                return
+              end
+
+              v86.hash = v88[8]
+              v86.key = v90
+              v86.transformed = v93
+
+              return
+            end
+
+            v86.hash = v88[8]
+            v86.key = v90
+            v86.transformed = v93
+
+            return
+          end
+        end
+      end
+    end
+  end
+end
+
+task.spawn(function()
+  while v22.Parent do
+    task.wait(0.05)
+    f21()
+
+    if v63.ready and v86.key then
+      if not v15.HookFound then
+        f11(true)
+      end
+    end
+  end
+end)
+
+local function f22(p64, p65, p66)
+  local v96 = not v63.ready or not v86.key or not v86.transformed
+  local v97
+
+  if v96 then
+    return v63.fire(p64, p65, p66)
+  else
+    local v98 = tostring(math.floor(v12:GetServerTimeNow() * 100))
+    v97 = {}
+
+    for m = 1, #v98 do
+      v97[m] = string.char(bit32.bxor(
+        (string.byte(v98, m) + m) % 256,
+        string.byte(v86.transformed, (m - 1) % #v86.transformed + 1)
+      ))
+    end
+
+    return pcall(function()
+      v63.parryRemote:FireServer(
+        v86.hash, v86.key, table.concat(v97), 0.5, p64, p65, p66, false
+      )
+    end)
+  end
+end
+
+local function f23()
+  local v99, v100 = pcall(function()
+    return stats.Network.ServerStatsItem["Data Ping"]:GetValue()
+  end)
+
+  if v99 and type(v100) == "number" then
+    return v100
+  else
+    local v101, v102 = pcall(function() return localPlayer:GetNetworkPing() * 2000 end)
+    return v101 and v102 or 0
+  end
+end
+
+local function f24(p67, p68, p69, p70)
+  if not v63.ready then
+    return
+  end
+
+  if not v86.key or not v86.transformed then
+    local count3 = 0
+
+    while true do
+      count3 = 1 + count3
+
+      if not (p70 >= count3) then
+        break
+      end
+
+      v63.fire(p67, p68, p69)
+    end
+
+    return
+  else
+    local v103 = tostring(math.floor(v12:GetServerTimeNow() * 100))
+    local v104 = #v103
+    local v105 = {}
+
+    for n = 1, v104 do
+      v105[n] = string.char(bit32.bxor((string.byte(v103, n) + n) % 256, string.byte(
+        v86.transformed, (n - 1) % #v86.transformed + 1
+      )))
+    end
+
+    local v106 = table.concat(v105)
+    local parryRemote = v63.parryRemote
+    local hash = v86.hash
+    local key5 = v86.key
+    local count4 = 0
+
+    while true do
+      count4 = 1 + count4
+
+      if not (count4 <= p70) then
+        break
+      end
+
+      pcall(parryRemote.FireServer, parryRemote, hash, key5, v106, 0.5, p67, p68, p69, false)
+    end
+
+    return
+  end
+end
+
+local function f25(p71)
+  if p71 >= 170 then
+    return 37
+  elseif p71 >= 150 then
+    return 36
+  elseif p71 >= 130 then
+    return 35
+  elseif p71 >= 120 then
+    return 34
+  else
+    if p71 >= 110 then
+      return 33
+    end
+
+    return 32
+  end
+end
+
+task.spawn(function()
+  local v107 = {}
+
+  while v22.Parent do
+    task.wait(0.25)
+    table.insert(v107, f23())
+
+    if #v107 > 6 then
+      table.remove(v107, 1)
+    end
+
+    local total = 0
+
+    for index6, value8 in ipairs(v107) do
+      total = total + value8
+    end
+
+    v15.Range = f25(total / #v107)
+  end
+end)
+
+local v108 = {}
+local v109 = 0
+local v110 = {}
+local v111 = { active = false, endsAt = 0 }
+
+local function f26()
+  v111.active = false
+  v111.endsAt = 0
+end
+
+local function f27()
+  v111.active = true
+  v111.endsAt = os.clock() + 6
+end
+
+local function f28(p72)
+  if not v111.active then
+    return
+  end
+
+  if os.clock() >= v111.endsAt then
+    f26()
+    return
+  end
+
+  for index7, value9 in ipairs(p72) do
+    if value9.Parent then
+      local target = value9:GetAttribute("target")
+
+      if target ~= nil and target ~= localPlayer.Name then
+        f26()
+        return
+      end
+    end
+  end
+end
+
+local v112 = {
+  { speed = 700, cut = 14 }, { speed = 1000, cut = 13 }, { speed = 1500, cut = 11 },
+  { speed = 2000, cut = 10 }, { speed = 2500, cut = 8 }, { speed = 3000, cut = 6 },
+}
+
+v62 = {
+  active = false,
+  endsAt = 0,
+  currentCut = 15,
+  baseCut = 15,
+  lastSpeed = 0,
+  lastThreshold = nil,
+}
+
+local f29
+
+local function f30(p73)
+  v62.lastSpeed = p73
+  local v113 = f29(p73)
+  local active
+
+  if v113 then
+    if v62.lastThreshold == v113 then
+      return
+    end
+
+    v62.currentCut = v113.cut
+    v62.lastThreshold = v113
+    v62.active = true
+    v62.endsAt = os.clock() + 2
+
+    active = v62.active
+
+    if active and os.clock() >= v62.endsAt then
+      v62.active = false
+
+      if not f29(v62.lastSpeed) then
+        v62.currentCut = v62.baseCut
+        v62.lastThreshold = nil
+      end
+    end
+
+    return
+  end
+
+  if v62.lastThreshold ~= nil then
+    if not v62.active then
+      v62.active = true
+      v62.endsAt = os.clock() + 2
+    end
+
+    active = v62.active
+
+    if active and os.clock() >= v62.endsAt then
+      v62.active = false
+
+      if not f29(v62.lastSpeed) then
+        v62.currentCut = v62.baseCut
+        v62.lastThreshold = nil
+      end
+    end
+
+    return
+  end
+end
+
+function f29(p74)
+  local v114
+
+  for index8, value10 in ipairs(v112) do
+    if p74 >= value10.speed then
+      v114 = value10
+    end
+  end
+
+  return v114
+end
+
+local v115 = 0
+local v116 = 0
+
+local function f31()
+  local v117 = os.clock()
+
+  if v117 - v115 < 0.06 then
+    return v116
+  else
+    v115 = v117
+    local v118 = 0
+    local balls = v12:FindFirstChild("Balls")
+
+    if balls then
+      for key6, value11 in pairs(balls:GetChildren()) do
+        if value11:GetAttribute("realBall") and value11:IsA("BasePart") then
+          if value11:GetAttribute("target") == localPlayer.Name then
+            local magnitude = value11.AssemblyLinearVelocity.Magnitude
+            local zoomies = value11:FindFirstChild("zoomies")
+
+            if zoomies and zoomies.VectorVelocity then
+              magnitude = math.max(magnitude, zoomies.VectorVelocity.Magnitude)
+            end
+
+            if magnitude > v118 then
+              v118 = magnitude
+            end
+          end
+        end
+      end
+    end
+
+    v116 = math.floor(v118)
+    return v118
+  end
+end
+
+local function f32()
+  local balls2 = v12:FindFirstChild("Balls")
+
+  if not balls2 then
+    return 0
+  else
+    local v119 = 0
+
+    for index9, value12 in ipairs(balls2:GetChildren()) do
+      if value12:GetAttribute("realBall") and value12:IsA("BasePart") then
+        local magnitude2 = value12.AssemblyLinearVelocity.Magnitude
+        local zoomies2 = value12:FindFirstChild("zoomies")
+
+        if zoomies2 and zoomies2.VectorVelocity then
+          magnitude2 = math.max(magnitude2, zoomies2.VectorVelocity.Magnitude)
+        end
+
+        if magnitude2 > v119 then
+          v119 = magnitude2
+        end
+      end
+    end
+
+    return v119
+  end
+end
+
+local v120 = 0
+local f33
+
+local function f34(p75, p76)
+  local v121 = f33(p75, p76)
+
+  if not v110[p75] then
+    v110[p75] = { peakDev = v121, lastUpdate = os.clock(), firstSeen = os.clock() }
+    return v121, false
+  else
+    local v122 = v110[p75]
+
+    if v121 > v122.peakDev + 2 then
+      v122.peakDev = v121
+      v122.lastUpdate = os.clock()
+    end
+
+    return v121, os.clock() - v122.lastUpdate >= 0.04
+  end
+end
+
+function f33(p77, p78)
+  local huge = math.huge
+  local position3
+
+  for index10, value13 in ipairs(players:GetPlayers()) do
+    if value13 ~= localPlayer and value13.Character and value13.Character.PrimaryPart then
+      local magnitude3 = (value13.Character.PrimaryPart.Position - p77.Position).Magnitude
+
+      if magnitude3 < huge then
+        huge = magnitude3
+        position3 = value13.Character.PrimaryPart.Position
+      end
+    end
+  end
+
+  if not position3 then
+    return 0
+  else
+    local unit = (p78 - position3).Unit
+    local v123 = p77.Position - position3
+    local cross = unit:Cross(v123.Unit)
+    return v123.Magnitude * cross.Magnitude
+  end
+end
+
+local alive = v12:FindFirstChild("Alive")
+
+if not alive then
+  task.spawn(function()
+    while not alive do
+      task.wait(1)
+      alive = v12:FindFirstChild("Alive")
+    end
+  end)
+end
+
+local function f35()
+  local v124 = {}
+  local balls3 = v12:FindFirstChild("Balls")
+
+  if not balls3 then
+    return v124
+  end
+
+  for key7, value14 in pairs(balls3:GetChildren()) do
+    if value14:GetAttribute("realBall") then
+      value14.CanCollide = false
+      table.insert(v124, value14)
+    end
+  end
+
+  return v124
+end
+
+local function f36(p79)
+  local currentCamera = v12.CurrentCamera
+  local character = localPlayer.Character
+  local humanoidRootPart = character and character:FindFirstChild("HumanoidRootPart")
+  local position4, vector, v125
+
+  if not humanoidRootPart then
+    return currentCamera.CFrame
+  else
+    local v126 = nil
+    local v127 = -math.huge
+
+    if alive then
+      local v128, v129 = pcall(function() return userInputService:GetMouseLocation() end)
+
+      if v128 then
+        local screenPointToRay = currentCamera:ScreenPointToRay(v129.X, v129.Y)
+
+        local cframe = CFrame.lookAt(
+          screenPointToRay.Origin, screenPointToRay.Origin + screenPointToRay.Direction
+        )
+
+        for key8, value15 in pairs(alive:GetChildren()) do
+          if value15 ~= character and value15:FindFirstChild("HumanoidRootPart") then
+            local dot = cframe.LookVector:Dot((value15.HumanoidRootPart.Position
+              - currentCamera.CFrame.Position).Unit)
+
+            if dot > v127 then
+              v127 = dot
+              v126 = value15
+            end
+          end
+        end
+      end
+    end
+
+    if v126 and v126:FindFirstChild("HumanoidRootPart") then
+      position4 = v126.HumanoidRootPart.Position
+    else
+      position4 = humanoidRootPart.Position + currentCamera.CFrame.LookVector * 100
+    end
+
+    local curve = v15.Curve
+
+    if curve == "Random" then
+      local unit2 = (position4 - humanoidRootPart.Position).Unit
+      local count5 = 0
+
+      repeat
+        vector = Vector3.new(
+          math.random(-4000, 4000), math.random(-4000, 4000), math.random(-4000, 4000)
+        )
+
+        count5 = count5 + 1
+
+        v125 = unit2:Dot((position4 + vector - humanoidRootPart.Position).Unit) < 0.95
+          or count5 > 10
+      until v125
+
+      return CFrame.new(humanoidRootPart.Position, position4 + vector)
+    elseif curve == "Back" then
+      return CFrame.new(currentCamera.CFrame.Position, humanoidRootPart.Position
+        + (humanoidRootPart.Position - position4).Unit * 10000 + Vector3.new(0, 1000, 0))
+    elseif curve == "High" then
+      return CFrame.new(
+        humanoidRootPart.Position, position4 + Vector3.new(0, 9000000000000000000, 0)
+      )
+    elseif curve == "Left" then
+      return CFrame.new(
+        humanoidRootPart.Position,
+        humanoidRootPart.Position - currentCamera.CFrame.RightVector * 10000
+      )
+    else
+      if curve == "Right" then
+        return CFrame.new(
+          humanoidRootPart.Position,
+          humanoidRootPart.Position + currentCamera.CFrame.RightVector * 10000
+        )
+      end
+
+      return CFrame.new(
+        currentCamera.CFrame.Position,
+        currentCamera.CFrame.Position + currentCamera.CFrame.LookVector
+      )
+    end
+  end
+end
+
+local function f37()
+  local v130 = {}
+  local currentCamera2 = v12.CurrentCamera
+
+  if alive and currentCamera2 then
+    for key9, value16 in pairs(alive:GetChildren()) do
+      local v131 = value16
+
+      if v131.PrimaryPart then
+        local v132, v133 = pcall(function()
+          return currentCamera2:WorldToViewportPoint(v131.PrimaryPart.Position)
+        end)
+
+        if v132 then
+          v130[v131.Name] = v133
+        end
+      end
+    end
+  end
+
+  return v130
+end
+
+local function f38(p80)
+  if not localPlayer.Character or not v63.ready then
+    return
+  else
+    local v134, v135 = pcall(function() return userInputService:GetMouseLocation() end)
+
+    if not v134 then
+      return
+    end
+
+    f22(f36(p80), f37(), { v135.X, v135.Y })
+    return
+  end
+end
+
+localPlayer.CharacterAdded:Connect(function()
+  v108 = {}
+  v110 = {}
+
+  v111.active = false
+  v111.endsAt = 0
+
+  v109 = 0
+
+  v62.active = false
+  v62.lastThreshold = nil
+  v62.lastSpeed = 0
+  v62.currentCut = v62.baseCut
+
+  v116 = 0
+
+  for i6 = 1, 5 do
+    backgroundSpamActive[i6] = false
+  end
+end)
+
+local v136 = { false, false, false, false, false }
+local v137 = { 0, 0, 0, 0, 0 }
+local v138 = { os.clock(), os.clock(), os.clock(), os.clock(), os.clock() }
+
+local function f39(p81)
+  while v136[p81] and v15.Spamming and v22.Parent do
+    task.wait()
+
+    if not v63.ready or not localPlayer.Character then
+      v137[p81] = 0
+      v138[p81] = os.clock()
+    else
+      local v139 = os.clock()
+      local v140 = v139 - v138[p81]
+      v138[p81] = v139
+
+      if v140 > 0.5 then
+        v140 = 0.016
+      end
+
+      v137[p81] = v137[p81] + v140 * v16[p81].cps
+      local v141 = math.floor(v137[p81])
+      v137[p81] = v137[p81] - v141
+      local v142 = math.min(v141, 20)
+
+      if v142 < 1 then
+      else
+        local getMouseLocation = userInputService:GetMouseLocation()
+        f24(f36(nil), f37(), { getMouseLocation.X, getMouseLocation.Y }, v142)
+      end
+    end
+  end
+end
+
+task.spawn(function()
+  while v22.Parent do
+    task.wait(0.1)
+    local v143 = f32()
+    v120 = v143
+
+    if not v15.Spamming then
+      local count6 = 0
+
+      while true do
+        count6 = 1 + count6
+
+        if not (5 >= count6) then
+          break
+        end
+
+        local v144 = count6
+
+        if v136[v144] then
+          v136[v144] = false
+        end
+      end
+    else
+      local count7 = 0
+
+      while true do
+        count7 = 1 + count7
+
+        if not (count7 <= 5) then
+          break
+        end
+
+        local v145 = count7
+        local v146 = v143 >= v16[v145].speed
+
+        if v146 and not v136[v145] then
+          v136[v145] = true
+          v137[v145] = 0
+          v138[v145] = os.clock()
+          task.spawn(function() f39(v145) end)
+        elseif not v146 and v136[v145] then
+          v136[v145] = false
+        end
+      end
+    end
+  end
+end)
+
+task.spawn(function()
+  while v22.Parent do
+    task.wait(0.15)
+    v36.Text = string.format("â Spammers | Speed: %d", v120)
+
+    for i7 = 1, 5 do
+      if v38[i7] and v38[i7].indicator then
+        local v147 = v136[i7]
+        local indicator = v38[i7].indicator
+        indicator.BackgroundColor3 = v147 and color4 or color6
+      end
+    end
+  end
+end)
+
+f1(runService.PreSimulation, function()
+  if v15.Spamming then
+    return
+  end
+
+  if not v15.AutoParry then
+    return
+  end
+
+  if not localPlayer.Character or not localPlayer.Character.PrimaryPart then
+    return
+  else
+    local v148 = f35()
+    f28(v148)
+    local position5 = localPlayer.Character.PrimaryPart.Position
+
+    for key10 in pairs(v110) do
+      if not key10.Parent then
+        v110[key10] = nil
+      end
+    end
+
+    local huge2 = math.huge
+
+    if alive then
+      for index11, value17 in ipairs(alive:GetChildren()) do
+        if value17 ~= localPlayer.Character and value17.PrimaryPart then
+          local humanoid = value17:FindFirstChildOfClass("Humanoid")
+
+          if humanoid and humanoid.Health > 0 then
+            local magnitude4 = (value17.PrimaryPart.Position - position5).Magnitude
+
+            if magnitude4 < huge2 then
+              huge2 = magnitude4
+            end
+          end
+        end
+      end
+    end
+
+    f30((f31()))
+
+    for index12, value18 in ipairs(v148) do
+      local zoomies3 = value18:FindFirstChild("zoomies")
+
+      if zoomies3 then
+        local target2 = value18:GetAttribute("target")
+
+        if target2 and target2 == localPlayer.Name then
+          local magnitude5 = zoomies3.VectorVelocity.Magnitude
+          local magnitude6 = (position5 - value18.Position).Magnitude
+
+          if value18:FindFirstChild("AeroDynamicSlashVFX") then
+            value18.AeroDynamicSlashVFX:Destroy()
+          end
+
+          if not v108[value18] then
+            v108[value18] = { maxSpeed = magnitude5 }
+          end
+
+          local v149 = v108[value18]
+
+          if magnitude5 > v149.maxSpeed then
+            v149.maxSpeed = magnitude5
+          end
+
+          local dot2 = (position5 - value18.Position).Unit:Dot(zoomies3.VectorVelocity.Unit)
+
+          if math.deg(math.acos(math.clamp(dot2, -1, 1))) <= 90 or magnitude6 <= 5 then
+            local v150, v151 = f34(value18, position5)
+
+            local v152 = (magnitude5 <= 170 and 23 or v15.Range)
+              + math.max(v149.maxSpeed / 10 * 2.5, 0)
+
+            local v153 = magnitude5 >= 230 and huge2 <= 50
+
+            if v153 then
+              v152 = v152 * 1.3
+            elseif v150 > v15.CurveThreshold then
+              v152 = v152 * 0.85
+            end
+
+            local v154 = v152 + v15.Lead
+            local v155 = false
+
+            if magnitude6 <= v154 then
+              if v151 or v153 or v15.Lead > 0 and magnitude6 <= magnitude5 * 0.2 then
+                v155 = true
+              end
+            end
+
+            if v155 and not v111.active then
+              local v156 = os.clock()
+
+              if v156 - v109 >= 0.15 then
+                f38(value18)
+                v109 = v156
+                f27()
+                v108[value18] = nil
+                v110[value18] = nil
+              end
+            end
+          end
+        else
+          v108[value18] = nil
+          v110[value18] = nil
+        end
+      end
+    end
+
+    return
+  end
+end)
+
+print("[Mini Auto Parry v3.2] loaded.")
